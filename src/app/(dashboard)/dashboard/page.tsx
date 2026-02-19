@@ -63,7 +63,7 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <h1 className="text-xl font-bold text-primary">FocusFlow</h1>
+          <h1 className="text-xl font-bold text-primary">Chronicle</h1>
           <div className="flex items-center gap-4">
             <span className="text-sm text-muted-foreground">{user?.name}</span>
             <Button variant="ghost" size="icon" onClick={handleLogout}>

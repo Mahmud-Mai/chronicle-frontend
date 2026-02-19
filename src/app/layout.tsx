@@ -3,7 +3,7 @@ import './globals.css';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: 'FocusFlow - Intelligence-First Productivity',
+  title: 'Chronicle - Intelligence-First Productivity',
   description: 'Track your activities with intelligence and precision',
 };
 

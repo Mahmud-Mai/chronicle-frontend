@@ -1,50 +1,70 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuthStore } from '@/stores/auth.store';
+import { useState } from 'react';
+import Link from 'next/link';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { Plus, LogOut, Calendar, BarChart3, List, ChevronRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { activityApi } from '@/lib/activity';
+import { analyticsApi } from '@/lib/analytics';
 import { authApi } from '@/lib/auth';
-import { Loader2 } from 'lucide-react';
+import { useAuthStore } from '@/stores/auth.store';
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  const { isAuthenticated, setAuth, logout } = useAuthStore();
+const navItems = [
+  { href: '/dashboard', label: 'Activities', icon: List },
+  { href: '/dashboard/entries', label: 'Entries', icon: Calendar },
+  { href: '/dashboard/intentions', label: 'Intentions', icon: ChevronRight },
+  { href: '/dashboard/analytics', label: 'Analytics', icon: BarChart3 },
+];
 
-  useEffect(() => {
-    const initAuth = async () => {
-      const token = localStorage.getItem('accessToken');
-      if (!token) {
-        logout();
-        router.push('/login');
-        return;
-      }
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { user, logout } = useAuthStore();
 
-      try {
-        const response = await authApi.getSession();
-        if (response.data) {
-          setAuth(response.data, token);
-        } else {
-          logout();
-          router.push('/login');
-        }
-      } catch {
-        logout();
-        router.push('/login');
-      }
-    };
-
-    if (!isAuthenticated) {
-      initAuth();
+  const handleLogout = async () => {
+    try {
+      await authApi.logout();
+    } catch {
+      // Ignore errors
     }
-  }, [isAuthenticated, setAuth, logout, router]);
+    logout();
+    window.location.href = '/login';
+  };
 
-  if (!isAuthenticated) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-border">
+        <div className="container mx-auto flex h-16 items-center justify-between px-4">
+          <h1 className="text-xl font-bold text-primary">Chronicle</h1>
+          <div className="flex items-center gap-4">
+            <span className="text-sm text-muted-foreground">{user?.name}</span>
+            <Button variant="ghost" size="icon" onClick={handleLogout}>
+              <LogOut className="h-5 w-5" />
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <div className="container mx-auto flex gap-6 px-4 py-6">
+        <aside className="w-48 shrink-0">
+          <nav className="flex flex-col gap-1">
+            {navItems.map((item) => (
+              <Link key={item.href} href={item.href}>
+                <Button variant="ghost" className="w-full justify-start">
+                  <item.icon className="mr-2 h-4 w-4" />
+                  {item.label}
+                </Button>
+              </Link>
+            ))}
+          </nav>
+        </aside>
+
+        <main className="flex-1">{children}</main>
       </div>
-    );
-  }
-
-  return <>{children}</>;
+    </div>
+  );
 }
