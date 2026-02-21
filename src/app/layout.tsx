@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Providers } from './providers';
+import { ThemeScript } from '@/components/theme-script';
 
 export const metadata: Metadata = {
-  title: 'Chronicle - Intelligence-First Productivity',
-  description: 'Track your activities with intelligence and precision',
+  title: 'Chronicle - Track Your Progress',
+  description: 'A goal-oriented productivity tracker for tracking your daily activities, habits, and goals',
 };
 
 export default function RootLayout({
@@ -13,7 +14,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body>
         <Providers>{children}</Providers>
       </body>

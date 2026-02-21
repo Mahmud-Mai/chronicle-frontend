@@ -133,7 +133,7 @@ export default function EntriesPage() {
       )}
 
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md">
           <Card className="w-full max-w-md">
             <CardHeader>
               <CardTitle>Log Entry</CardTitle>
