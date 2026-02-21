@@ -63,7 +63,7 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <h1 className="text-xl font-bold text-primary">FocusFlow</h1>
+          <h1 className="text-xl font-bold text-primary">Chronicle</h1>
           <div className="flex items-center gap-4">
             <span className="text-sm text-muted-foreground">{user?.name}</span>
             <Button variant="ghost" size="icon" onClick={handleLogout}>
@@ -139,7 +139,7 @@ export default function DashboardPage() {
       </main>
 
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md">
           <Card className="w-full max-w-md">
             <CardHeader>
               <CardTitle>Create Activity</CardTitle>
